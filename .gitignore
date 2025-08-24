@@ -1,0 +1,4 @@
+.DS_STORE
+venv/*
+animations/__pycache__/*
+animations/media/*
