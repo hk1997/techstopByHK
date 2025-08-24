@@ -72,14 +72,12 @@ def circuit_group():
     left_tip   = np.array([-R + 0.20, 0.0, 0])
     left = rounded_polyline([left_inner, left_mid, left_tip], corner=0.18)
     left.set_stroke(color=[C1, C2], width=trace_w, opacity=1)
-    left_node = Dot(point=np.array([-R, 0.0, 0]), radius=node_r, color=WHITE).set_stroke(C1, width=3).set_fill(C2)
 
     # Bottom vertical
     bot_base = np.array([0.0, -1.55, 0])
     bot_tip  = np.array([0.0, -R + 0.22, 0])
     bottom = rounded_polyline([bot_base, bot_tip], corner=0.01)
     bottom.set_stroke(color=[C1, C2], width=trace_w, opacity=1)
-    bottom_node = Dot(point=np.array([0.0, -R, 0]), radius=node_r, color=WHITE).set_stroke(C1, width=3).set_fill(C2)
 
     # Right angled
     r1 = np.array([1.25, -0.35, 0])
@@ -91,9 +89,8 @@ def circuit_group():
 
     ang = 32 * DEGREES
     right_node_pos = np.array([R * np.cos(ang), R * np.sin(ang), 0])
-    right_node = Dot(point=right_node_pos, radius=node_r, color=WHITE).set_stroke(C1, width=3).set_fill(C2)
 
-    g.add(left, bottom, right, left_node, bottom_node, right_node)
+    g.add(left, bottom, right)
     return g
 
 class LogoMorph(Scene):
@@ -112,9 +109,6 @@ class LogoMorph(Scene):
             Create(circuits[0], run_time=0.5),
             Create(circuits[1], run_time=0.5),
             Create(circuits[2], run_time=0.7),
-            FadeIn(circuits[3], scale=0.6, run_time=0.3),
-            FadeIn(circuits[4], scale=0.6, run_time=0.3),
-            FadeIn(circuits[5], scale=0.6, run_time=0.3),
             lag_ratio=0.15
         ))
         self.play(Write(pi, run_time=0.7))
