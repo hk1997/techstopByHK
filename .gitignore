@@ -2,3 +2,5 @@
 venv/*
 animations/__pycache__/*
 animations/media/*
+animations/tcp/__pycache__/*
+animations/tcp/media/*
